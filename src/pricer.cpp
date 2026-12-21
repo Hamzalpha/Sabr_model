@@ -33,11 +33,11 @@ double blkprice(double F, double K, double T, double sigma) {
 
 
 double SABR_implied_vol_ATM(double tho, double f, double alpha, double beta, double rho, double nu) {
-    double y = alpha * (1 +
+    double y = alpha * (1 + (
         (std::pow(1 - beta, 2) / 24.0) * (std::pow(alpha, 2) / std::pow(f, 2 - 2 * beta))
         + (rho * beta * nu * alpha) / (4.0 * std::pow(f, 1 - beta))
         + ((2 - 3 * std::pow(rho, 2)) / 24.0) * std::pow(nu, 2)
-    ) * tho;
+    ) * tho);
 
     double x = std::pow(f, 1 - beta);
     double sigma_implied = y / x;
@@ -49,11 +49,11 @@ double SABR_implied_vol(double tho, double K, double f, double alpha, double bet
     if (std::abs(K - f) < 1e-8) {
         return SABR_implied_vol_ATM(tho, f, alpha, beta, rho, nu);
     }
-    double y = alpha * (1 +
+    double y = alpha * (1 + (
         (std::pow(1 - beta, 2) / 24.0) * (std::pow(alpha, 2) / std::pow(f, 2 - 2 * beta))
         + (rho * beta * nu * alpha) / (4.0 * std::pow(f, 1 - beta))
         + ((2 - 3 * std::pow(rho, 2)) / 24.0) * std::pow(nu, 2)
-    ) * tho;
+    ) * tho);
 
     if (K <= 0 || f <= 0 || alpha <= 0) {
         return std::numeric_limits<double>::quiet_NaN();
